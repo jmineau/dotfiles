@@ -33,7 +33,7 @@ is not kept in git.
 | `git/gitconfig` | Shared git settings; each machine's `~/.gitconfig` includes it |
 | `shell/aliases.sh`, `env.sh`, `prompt.sh` | Bash pieces to source from `~/.bashrc` |
 | `r/Rprofile`, `r/lintr` | R: CRAN mirror, lintr defaults |
-| `claude/settings.json` | Claude Code settings shared by my machines |
+| `claude/settings.json` | Claude Code settings to start a machine from: copy to `~/.claude/settings.json`. Each session start pulls both dotfiles repos |
 | `bin/days_alive.py` | Login greeting; reads `~/.custom.config` (template: `custom.config.example`) |
 | `bin/make_group_writable` | Add group write permission to a folder tree |
 | `machines/chpc/slurm-aliases.sh` | `si`, `si2`, `sq`: readable SLURM listings |

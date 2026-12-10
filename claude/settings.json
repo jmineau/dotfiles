@@ -14,10 +14,8 @@
     "SessionStart": [
       {
         "hooks": [
-          {
-            "type": "command",
-            "command": "for d in \"$HOME/.dotfiles\" \"$HOME/.m-dots\"; do [ -d \"$d/.git\" ] && git -C \"$d\" pull --ff-only -q 2>&1 | head -3; done; true"
-          }
+          { "type": "command", "command": "git -C \"$HOME/.dotfiles\" pull --ff-only -q" },
+          { "type": "command", "command": "git -C \"$HOME/.m-dots\" pull --ff-only -q" }
         ]
       }
     ]
