@@ -1,0 +1,25 @@
+{
+  "extraKnownMarketplaces": {
+    "ponytail": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/DietrichGebert/ponytail.git"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "ponytail@ponytail": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "for d in \"$HOME/.dotfiles\" \"$HOME/.m-dots\"; do [ -d \"$d/.git\" ] && git -C \"$d\" pull --ff-only -q 2>&1 | head -3; done; true"
+          }
+        ]
+      }
+    ]
+  }
+}
