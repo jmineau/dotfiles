@@ -38,7 +38,7 @@ is not kept in git.
 | `powershell/profile.ps1` | PowerShell pieces to dot-source from `$PROFILE` |
 | `shell/python.sh` | Opt-in: pip only installs inside a virtual environment (not for conda or pixi users) |
 | `r/Rprofile`, `r/lintr` | R: CRAN mirror, lintr defaults |
-| `claude/settings.json` | Claude Code settings to start a machine from: copy to `~/.claude/settings.json`. Each session start pulls both dotfiles repos; commits and PRs carry no AI attribution |
+| `agents/claude/settings.json` | Claude Code settings to start a machine from: copy to `~/.claude/settings.json`. Each session start pulls both dotfiles repos; commits and PRs carry no AI attribution |
 | `bin/days_alive.py` | Login greeting; reads `~/.custom.config` (template: `custom.config.example`) |
 | `bin/make_group_writable` | Add group write permission to a folder tree |
 | `bin/git-gone` | `git gone`: delete local branches whose remote is gone, after asking |
