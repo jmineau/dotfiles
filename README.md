@@ -32,7 +32,9 @@ is not kept in git.
 | `agents/skills/wrap-up/` | `/wrap-up`: rewrite `dev/status.md`, record decisions, commit `dev/` |
 | `git/gitconfig` | Shared git settings; each machine's `~/.gitconfig` includes it. Adds `git history` |
 | `git/ignore` | Files ignored in every repo (set as `core.excludesFile` by the shared config) |
-| `shell/aliases.sh`, `env.sh`, `prompt.sh` | Bash pieces to source from `~/.bashrc` |
+| `shell/aliases.sh`, `env.sh`, `prompt.sh` | Bash pieces to source from `~/.bashrc`. `prompt.sh` uses Starship when it is installed |
+| `starship/starship.toml` | One [Starship](https://starship.rs) prompt for bash and PowerShell: host, folder, git branch and status, active environment, command time |
+| `powershell/profile.ps1` | PowerShell pieces to dot-source from `$PROFILE` |
 | `shell/python.sh` | Opt-in: pip only installs inside a virtual environment (not for conda or pixi users) |
 | `r/Rprofile`, `r/lintr` | R: CRAN mirror, lintr defaults |
 | `claude/settings.json` | Claude Code settings to start a machine from: copy to `~/.claude/settings.json`. Each session start pulls both dotfiles repos; commits and PRs carry no AI attribution |

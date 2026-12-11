@@ -1,0 +1,58 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# One prompt on every machine (bash and PowerShell):
+#
+#   host:folder branch [status] (env) 12s
+#   >
+#
+# Plain text symbols only, so it needs no special font.
+add_newline = false
+format = "$hostname$directory$git_branch$git_status$conda$python$cmd_duration$line_break$character"
+
+[hostname]
+ssh_only = false
+format = "[$hostname]($style):"
+style = "bold blue"
+
+[directory]
+style = "bold cyan"
+truncation_length = 3
+format = "[$path]($style)[$read_only]($read_only_style)"
+read_only = " (read-only)"
+
+[git_branch]
+format = " [$branch]($style)"
+style = "purple"
+
+# What the letters mean: ? untracked, ! modified, + staged, x deleted,
+# $ stashed, = conflicted; then how far ahead or behind the remote.
+[git_status]
+format = '([ \[$all_status$ahead_behind\]]($style))'
+style = "yellow"
+ahead = "ahead ${count}"
+behind = "behind ${count}"
+diverged = "ahead ${ahead_count} behind ${behind_count}"
+deleted = "x"
+
+# The active conda or pixi environment, and the active virtual environment.
+[conda]
+format = ' [\($environment\)]($style)'
+style = "green"
+ignore_base = true
+
+[python]
+format = '( [\($virtualenv\)]($style))'
+style = "green"
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+# How long the last command took, when over five seconds.
+[cmd_duration]
+min_time = 5_000
+format = " [$duration]($style)"
+style = "dimmed white"
+
+[character]
+success_symbol = "[>](bold red)"
+error_symbol = "[x>](bold red)"
