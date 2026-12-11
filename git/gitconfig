@@ -29,3 +29,5 @@
 [alias]
 	# git history: every branch as a one-line graph
 	history = log --oneline --decorate --graph --all
+	# git gone: list local branches whose remote is gone, ask, delete them
+	gone = !sh ~/.dotfiles/bin/git-gone

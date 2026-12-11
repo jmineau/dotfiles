@@ -38,6 +38,24 @@
    skill is missing, say so: it is the `ponytail` plugin from the marketplace
    `DietrichGebert/ponytail`.
 
+## Writing as James
+
+This covers anything that goes out under his name: commit messages, PR and
+issue text, review replies he will post, and docs.
+
+- Start with the point. Say why the change was made; the diff already shows
+  what changed.
+- Be specific: name the function, flag, error message or version.
+- Say what you did not test and what is a workaround. Never make up a number,
+  an issue id or a result.
+- Plain sentences. No filler or sales words (robust, seamless, comprehensive,
+  leverage, crucial), no dramatic one-liners, one term per thing.
+- Don't tell the story of how you found it. Say what was wrong and what fixes
+  it.
+- In a PR description, leave out a section that only lists the routine checks
+  CI already runs. Describe testing only when it is evidence a reviewer could
+  not get from CI: a manual reproduction, a run on real data, a benchmark.
+
 ## Before a commit or a PR
 
 Do this review yourself while you work; James shouldn't have to ask for it.

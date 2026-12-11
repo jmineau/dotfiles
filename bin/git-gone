@@ -1,0 +1,19 @@
+#!/bin/sh
+# git gone: delete local branches whose remote branch no longer exists
+# (merged and deleted on GitHub, usually). It lists them and asks first.
+# It deletes with -D, because a squash-merged branch never looks merged to
+# git. The branch you are on is never deleted.
+git fetch --prune --quiet || exit 1
+current=$(git symbolic-ref --quiet --short HEAD)
+gone=$(git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads |
+    awk -v cur="$current" '$2 == "[gone]" && $1 != cur { print $1 }')
+if [ -z "$gone" ]; then
+    echo "No local branch has lost its remote."
+    exit 0
+fi
+echo "Local branches whose remote is gone:"
+echo "$gone" | sed 's/^/  /'
+printf 'Delete them? [y/N] '
+read answer
+[ "$answer" = y ] || { echo "Nothing deleted."; exit 0; }
+echo "$gone" | while read -r branch; do git branch -D "$branch"; done
