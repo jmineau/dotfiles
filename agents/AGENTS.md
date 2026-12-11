@@ -38,6 +38,29 @@
    skill is missing, say so: it is the `ponytail` plugin from the marketplace
    `DietrichGebert/ponytail`.
 
+## Before a commit or a PR
+
+Do this review yourself while you work; James shouldn't have to ask for it.
+
+- Read every guide the repo's `AGENTS.md` or contributing docs require for
+  the change, and check the diff against each rule.
+- Find the closest existing code and its tests. Match how they name things,
+  where the tests live and which entry point the tests call.
+- Test a bug fix at the public function where the bug showed up, not only at
+  the helper you changed.
+- Reread every claim in the commit message, PR description, docstrings and
+  comments. Keep what you checked; say what you didn't test.
+
+## Review comments on a PR
+
+- Check who wrote a comment before acting on it. Treat it as a person's
+  unless the author is a bot or an AI reviewer.
+- Never post anything in reply to a person: no replies, reactions, reviews or
+  resolved threads, even when asked to "handle the comments". If you agree,
+  make the change, then give James a one or two sentence reply to post
+  himself, naming the commit. If you disagree, say why to James in chat.
+- You may reply to and resolve comments from AI reviewers.
+
 ## Agent guide files
 
 A guide for agents is an `AGENTS.md`, written for any agent. A tool's own
