@@ -7,7 +7,7 @@
 # `machine` names this computer (m-pad, ...). It is remembered in
 # ~\.config\dotfiles\machine, so later runs don't need it. With a machine
 # name and a private overlay repo (default ~\.m-dots, or $env:DOTFILES_PRIVATE),
-# that repo's skills and its machines\<machine>\ folder are used as well.
+# that repo's skills and its machines\<machine>\agents\ folder are used as well.
 param([string]$Machine, [string]$HomeDir = $HOME)
 $repo = $PSScriptRoot
 $private = if ($env:DOTFILES_PRIVATE) { $env:DOTFILES_PRIVATE } else { Join-Path $HomeDir '.m-dots' }
@@ -26,7 +26,7 @@ Write-Host "repo: $repo   private: $privateShown   machine: $machineShown"
 # Skills: one junction per skill. The first folder that has a skill wins, so
 # a machine's own version of a skill replaces the shared one.
 $skillDirs = @()
-if ($Machine) { $skillDirs += Join-Path $private "machines\$Machine\skills" }
+if ($Machine) { $skillDirs += Join-Path $private "machines\$Machine\agents\skills" }
 $skillDirs += Join-Path $private 'agents\skills'
 $skillDirs += Join-Path $repo 'agents\skills'
 foreach ($dir in $skillDirs) {
@@ -47,7 +47,7 @@ foreach ($dir in $skillDirs) {
 # the overlay repo directly.
 $stub = Join-Path $HomeDir '.claude\CLAUDE.md'
 $imports = @('@' + ($repo -replace '\\', '/') + '/agents/AGENTS.md')
-$guide = Join-Path $private "machines\$Machine\AGENTS.md"
+$guide = Join-Path $private "machines\$Machine\agents\AGENTS.md"
 if ($Machine -and (Test-Path $guide)) { $imports += '@' + ($guide -replace '\\', '/') }
 if (-not (Test-Path $stub)) {
     New-Item -ItemType Directory -Force (Split-Path $stub) | Out-Null

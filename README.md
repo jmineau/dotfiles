@@ -66,7 +66,7 @@ What they do:
   the machine's guide. If that file already exists, they print the lines to
   add by hand.
 - Linux only: link `bin/days_alive.py` to `~/.days_alive.py`, and the
-  overlay's `machines/<machine>/AGENTS.md` to `~/AGENTS.md`.
+  overlay's `machines/<machine>/agents/AGENTS.md` to `~/AGENTS.md`.
 
 Because everything is linked, `git pull` is the whole update step.
 

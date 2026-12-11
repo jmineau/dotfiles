@@ -7,7 +7,7 @@
 # `machine` names this computer (m-pi, chpc, ...). It is remembered in
 # ~/.config/dotfiles/machine, so later runs don't need it. With a machine
 # name and a private overlay repo (default ~/.m-dots, or $DOTFILES_PRIVATE),
-# that repo's skills and its machines/<machine>/ folder are linked as well.
+# that repo's skills and its machines/<machine>/agents/ folder are linked as well.
 repo="$(cd "$(dirname "$0")" && pwd)"
 private="${DOTFILES_PRIVATE:-$HOME/.m-dots}"
 
@@ -31,7 +31,7 @@ link() {  # link <source> <target>
 # Skills: one link per skill. The first folder that has a skill wins, so a
 # machine's own version of a skill replaces the shared one.
 skill_dirs=("$private/agents/skills" "$repo/agents/skills")
-[ -n "$machine" ] && skill_dirs=("$private/machines/$machine/skills" "${skill_dirs[@]}")
+[ -n "$machine" ] && skill_dirs=("$private/machines/$machine/agents/skills" "${skill_dirs[@]}")
 for dir in "${skill_dirs[@]}"; do
     for skill in "$dir"/*/; do
         [ -d "$skill" ] || continue
@@ -45,7 +45,7 @@ for dir in "${skill_dirs[@]}"; do
 done
 
 # This machine's guide for agents: ~/AGENTS.md, when the overlay has one.
-guide="$private/machines/$machine/AGENTS.md"
+guide="$private/machines/$machine/agents/AGENTS.md"
 [ -n "$machine" ] && [ -f "$guide" ] && link "$guide" "$HOME/AGENTS.md"
 
 # Login greeting (reads ~/.custom.config; see custom.config.example).
