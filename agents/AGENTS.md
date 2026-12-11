@@ -43,7 +43,8 @@
 New files and folders get lowercase names with underscores instead of spaces
 (`field_notes/`, `trip_2026_06.md`), within reason: keep a name a tool, a
 language or a repo's own convention expects (`README.md`, `Dockerfile`, a
-package's existing style). Don't rename what already exists to match unless
+package's existing style), and keep a capital that has a good reason (an
+acronym or a name written that way, such as `AGU2024` or `PYSTILT`). Don't rename what already exists to match unless
 James asks.
 
 ## Writing as James
