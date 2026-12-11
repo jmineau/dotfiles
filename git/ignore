@@ -1,0 +1,4 @@
+# Ignored in every repo on this machine (git: core.excludesFile).
+# Claude Code's per-user files; a guide for agents is an AGENTS.md.
+CLAUDE.local.md
+**/.claude/settings.local.json

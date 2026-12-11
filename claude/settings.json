@@ -7,6 +7,10 @@
       }
     }
   },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
   "enabledPlugins": {
     "ponytail@ponytail": true
   },

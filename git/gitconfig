@@ -24,3 +24,8 @@
 	enabled = true
 [color]
 	ui = auto
+[core]
+	excludesFile = ~/.dotfiles/git/ignore
+[alias]
+	# git history: every branch as a one-line graph
+	history = log --oneline --decorate --graph --all

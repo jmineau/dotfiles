@@ -30,10 +30,12 @@ is not kept in git.
 | `agents/skills/init-dev/` | `/init-dev`: create a repo's local `dev/` folder and its `CLAUDE.local.md` |
 | `agents/skills/plan/` | `/plan`: start a numbered plan in `dev/plans/` from the template beside it |
 | `agents/skills/wrap-up/` | `/wrap-up`: rewrite `dev/status.md`, record decisions, commit `dev/` |
-| `git/gitconfig` | Shared git settings; each machine's `~/.gitconfig` includes it |
+| `git/gitconfig` | Shared git settings; each machine's `~/.gitconfig` includes it. Adds `git history` |
+| `git/ignore` | Files ignored in every repo (set as `core.excludesFile` by the shared config) |
 | `shell/aliases.sh`, `env.sh`, `prompt.sh` | Bash pieces to source from `~/.bashrc` |
+| `shell/python.sh` | Opt-in: pip only installs inside a virtual environment (not for conda or pixi users) |
 | `r/Rprofile`, `r/lintr` | R: CRAN mirror, lintr defaults |
-| `claude/settings.json` | Claude Code settings to start a machine from: copy to `~/.claude/settings.json`. Each session start pulls both dotfiles repos |
+| `claude/settings.json` | Claude Code settings to start a machine from: copy to `~/.claude/settings.json`. Each session start pulls both dotfiles repos; commits and PRs carry no AI attribution |
 | `bin/days_alive.py` | Login greeting; reads `~/.custom.config` (template: `custom.config.example`) |
 | `bin/make_group_writable` | Add group write permission to a folder tree |
 | `machines/chpc/slurm-aliases.sh` | `si`, `si2`, `sq`: readable SLURM listings |
