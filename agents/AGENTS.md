@@ -47,6 +47,10 @@ package's existing style), and keep a capital that has a good reason (an
 acronym or a name written that way, such as `AGU2024` or `PYSTILT`). Don't rename what already exists to match unless
 James asks.
 
+An archive folder is for previous versions of something, not for retired
+things. Give a retired thing a home by what it is (a phone backup goes with the
+backups), or propose deleting it.
+
 ## Writing as James
 
 This covers anything that goes out under his name: commit messages, PR and
