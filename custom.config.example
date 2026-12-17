@@ -1,2 +1,8 @@
+# Copy to ~/.custom.config (never in git). Read by shell/days_alive.sh,
+# shell/greeting.sh and their PowerShell twins.
 [user]
 BIRTHDATE = 19700101
+
+# Quotes for the greeting: positivity (default) or stoic (see greeting/).
+[messages]
+MODE = positivity

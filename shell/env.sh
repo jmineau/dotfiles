@@ -10,7 +10,7 @@ for f in "$HOME/.env" "$HOME/.api_keys.env"; do
 done
 unset f
 
-# Login greeting, in interactive shells only (see custom.config.example).
-if [[ $- == *i* ]] && [ -f "$HOME/.days_alive.py" ] && [ -f "$HOME/.custom.config" ]; then
-    python3 "$HOME/.days_alive.py"
-fi
+# Days alive for the Starship prompt, then the greeting, in interactive shells
+# only (see each file and custom.config.example).
+. "${BASH_SOURCE[0]%/*}/days_alive.sh"
+. "${BASH_SOURCE[0]%/*}/greeting.sh"
