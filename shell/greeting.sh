@@ -3,7 +3,7 @@
 # first) and a random quote. Source from ~/.bashrc; env.sh does this for you.
 #
 # The quotes are in assets/greeting_quotes/<mode>.txt, one per line.
-# Pick the set with MODE under [messages] in ~/.custom.config (template:
+# Pick the set with MODE under [greeting] in ~/.custom.config (template:
 # custom.config.example); the default is positivity.
 #
 # Bash builtins only, so it starts instantly.

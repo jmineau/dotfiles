@@ -6,5 +6,5 @@
 BIRTHDATE = 19700101
 
 # Quotes for the greeting: positivity (default) or stoic (see assets/greeting_quotes/).
-[messages]
+[greeting]
 MODE = positivity

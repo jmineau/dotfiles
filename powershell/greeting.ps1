@@ -5,7 +5,7 @@
 # PowerShell twin of shell/greeting.sh; profile.ps1 dot-sources it.
 #
 # The quotes are in assets\greeting_quotes\<mode>.txt in this repo, one per
-# line, shared with bash. Pick the set with MODE under [messages] in
+# line, shared with bash. Pick the set with MODE under [greeting] in
 # ~\.custom.config; the default is positivity.
 
 # Skip it when PowerShell only runs a command or a script. -NoExit means a
