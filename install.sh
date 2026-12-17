@@ -48,6 +48,9 @@ done
 guide="$private/machines/$machine/agents/AGENTS.md"
 [ -n "$machine" ] && [ -f "$guide" ] && link "$guide" "$HOME/AGENTS.md"
 
+# Settings for the greeting (BIRTHDATE, MODE), when the overlay has them.
+[ -f "$private/custom.config" ] && link "$private/custom.config" "$HOME/.custom.config"
+
 # Claude's global instructions: a file of imports, nothing else. The guides
 # themselves are AGENTS.md files any agent can read.
 stub="$HOME/.claude/CLAUDE.md"

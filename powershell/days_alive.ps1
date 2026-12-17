@@ -2,15 +2,21 @@
 # day of birth counts as day 1), for the greeting to show. The
 # PowerShell twin of shell/days_alive.sh; profile.ps1 dot-sources it.
 #
-# Reads BIRTHDATE = YYYYMMDD from ~\.custom.config (template:
-# custom.config.example). Without it, DAYS_ALIVE is left unset and the greeting
-# has no day line.
+# Reads BIRTHDATE = YYYYMMDD from ~\.custom.config, or from custom.config in
+# the private overlay repo ($env:DOTFILES_PRIVATE, default ~\.m-dots) when
+# that is missing (Windows cannot link a single file without admin rights;
+# template: custom.config.example). Without it, DAYS_ALIVE is left unset and
+# the greeting has no day line.
 
 function Update-DaysAlive {
     $env:DAYS_ALIVE = ([datetime]::Today - $global:DaysAliveBirth).Days + 1
 }
 
 $config = Join-Path $HOME '.custom.config'
+if (-not (Test-Path $config)) {
+    $private = if ($env:DOTFILES_PRIVATE) { $env:DOTFILES_PRIVATE } else { Join-Path $HOME '.m-dots' }
+    $config = Join-Path $private 'custom.config'
+}
 if (Test-Path $config) {
     $birth = $null
     foreach ($line in Get-Content $config) {
@@ -27,4 +33,4 @@ if (Test-Path $config) {
         }
     }
 }
-Remove-Variable config, line, birth -ErrorAction SilentlyContinue
+Remove-Variable config, private, line, birth -ErrorAction SilentlyContinue

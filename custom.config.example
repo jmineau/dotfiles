@@ -1,5 +1,7 @@
-# Copy to ~/.custom.config (never in git). Read by shell/days_alive.sh,
-# shell/greeting.sh and their PowerShell twins.
+# Copy to ~/.custom.config, or keep the real one as custom.config in a
+# private overlay repo (~/.m-dots), which install.sh links there. Never in this
+# public repo. Read by shell/days_alive.sh, shell/greeting.sh and their
+# PowerShell twins.
 [user]
 BIRTHDATE = 19700101
 

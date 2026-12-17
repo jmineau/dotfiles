@@ -68,7 +68,10 @@ What they do:
   the machine's guide. If that file already exists, they print the lines to
   add by hand.
 - Linux only: link the overlay's `machines/<machine>/agents/AGENTS.md` to
-  `~/AGENTS.md`.
+  `~/AGENTS.md`, and its `custom.config` to `~/.custom.config` (the greeting's
+  settings, from `custom.config.example`). Windows cannot link a single file
+  without admin rights, so the PowerShell scripts read
+  `~\.m-dots\custom.config` when `~\.custom.config` is missing.
 
 Because everything is linked, `git pull` is the whole update step.
 
@@ -80,5 +83,6 @@ the `shell/*.sh` files you want from `~/.bashrc`.
 
 A file moves here when a second machine needs it and it is fit to share.
 Paths, module loads and anything else tied to one machine go in the overlay
-repo's `machines/<name>/`. Never commit secrets: `~/.custom.config`,
-`~/.api_keys.env` and keys stay out of git.
+repo's `machines/<name>/`. Never commit secrets: `~/.api_keys.env` and keys
+stay out of git. Your own `custom.config` (it holds a birth date) goes in the
+private overlay repo, not here.
