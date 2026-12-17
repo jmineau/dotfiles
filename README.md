@@ -35,7 +35,8 @@ is not kept in git.
 | `git/ignore` | Files ignored in every repo (set as `core.excludesFile` by the shared config) |
 | `shell/aliases.sh`, `env.sh`, `prompt.sh` | Bash pieces to source from `~/.bashrc`. `prompt.sh` uses Starship when it is installed; `env.sh` also loads the two below |
 | `shell/days_alive.sh`, `powershell/days_alive.ps1` | Set `DAYS_ALIVE`, the day of your life it is, for the prompt. Read `BIRTHDATE` from `~/.custom.config` (template: `custom.config.example`) |
-| `shell/greeting.sh`, `powershell/greeting.ps1` | Greeting when a terminal opens: the day of your life and a quote from `shell/greeting_quotes/` (`MODE` in `~/.custom.config` picks the set) |
+| `shell/greeting.sh`, `powershell/greeting.ps1` | Greeting when a terminal opens: the day of your life and a quote from `assets/greeting_quotes/` (`MODE` in `~/.custom.config` picks the set) |
+| `assets/greeting_quotes/` | Quotes for the greeting, one per line; one file per `MODE` |
 | `starship/starship.toml` | One [Starship](https://starship.rs) prompt for bash and PowerShell: host, folder, git branch and status, active environment, command time, days alive |
 | `powershell/profile.ps1` | PowerShell pieces to dot-source from `$PROFILE` |
 | `shell/python.sh` | Opt-in: pip only installs inside a virtual environment (not for conda or pixi users) |

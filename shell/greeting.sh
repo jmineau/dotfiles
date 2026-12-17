@@ -2,7 +2,7 @@
 # print which day of your life it is (from DAYS_ALIVE; source days_alive.sh
 # first) and a random quote. Source from ~/.bashrc; env.sh does this for you.
 #
-# The quotes are in shell/greeting_quotes/<mode>.txt, one per line.
+# The quotes are in assets/greeting_quotes/<mode>.txt, one per line.
 # Pick the set with MODE under [messages] in ~/.custom.config (template:
 # custom.config.example); the default is positivity.
 #
@@ -13,7 +13,7 @@ if [[ $- == *i* && -f $HOME/.custom.config ]]; then
     while IFS='= ' read -r _key _value; do
         [[ ${_key^^} == MODE ]] && _greeting_mode=${_value%$'\r'}
     done < "$HOME/.custom.config"
-    _greeting_dir="${BASH_SOURCE[0]%/*}/greeting_quotes"
+    _greeting_dir="${BASH_SOURCE[0]%/*}/../assets/greeting_quotes"
     [ -f "$_greeting_dir/${_greeting_mode,,}.txt" ] || _greeting_mode=positivity
     mapfile -t _greeting_quotes < "$_greeting_dir/${_greeting_mode,,}.txt"
 
