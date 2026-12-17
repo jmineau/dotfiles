@@ -33,13 +33,15 @@ is not kept in git.
 | `agents/skills/improve-docs/` | `/improve-docs`: fix, cut and tighten a repo's documentation; docs only |
 | `git/gitconfig` | Shared git settings; each machine's `~/.gitconfig` includes it. Adds `git history` and `git gone` |
 | `git/ignore` | Files ignored in every repo (set as `core.excludesFile` by the shared config) |
-| `shell/aliases.sh`, `env.sh`, `prompt.sh` | Bash pieces to source from `~/.bashrc`. `prompt.sh` uses Starship when it is installed |
-| `starship/starship.toml` | One [Starship](https://starship.rs) prompt for bash and PowerShell: host, folder, git branch and status, active environment, command time |
+| `shell/aliases.sh`, `env.sh`, `prompt.sh` | Bash pieces to source from `~/.bashrc`. `prompt.sh` uses Starship when it is installed; `env.sh` also loads the two below |
+| `shell/days_alive.sh`, `powershell/days_alive.ps1` | Set `DAYS_ALIVE`, the day of your life it is, for the prompt. Read `BIRTHDATE` from `~/.custom.config` (template: `custom.config.example`) |
+| `shell/greeting.sh`, `powershell/greeting.ps1` | Greeting when a terminal opens: the day of your life and a quote from `assets/greeting_quotes/` (`MODE` in `~/.custom.config` picks the set) |
+| `assets/greeting_quotes/` | Quotes for the greeting, one per line; one file per `MODE` |
+| `starship/starship.toml` | One [Starship](https://starship.rs) prompt for bash and PowerShell: host, folder, git branch and status, active environment, command time, days alive |
 | `powershell/profile.ps1` | PowerShell pieces to dot-source from `$PROFILE` |
 | `shell/python.sh` | Opt-in: pip only installs inside a virtual environment (not for conda or pixi users) |
 | `r/Rprofile`, `r/lintr` | R: CRAN mirror, lintr defaults |
 | `agents/claude/settings.json` | Claude Code settings to start a machine from: copy to `~/.claude/settings.json`. Each session start pulls both dotfiles repos; commits and PRs carry no AI attribution |
-| `bin/days_alive.py` | Login greeting; reads `~/.custom.config` (template: `custom.config.example`) |
 | `bin/make_group_writable` | Add group write permission to a folder tree |
 | `bin/git-gone` | `git gone`: delete local branches whose remote is gone, after asking |
 | `machines/chpc/slurm-aliases.sh` | `si`, `si2`, `sq`: readable SLURM listings |
@@ -65,8 +67,8 @@ What they do:
 - Create `~/.claude/CLAUDE.md` as a file of imports: `agents/AGENTS.md` and
   the machine's guide. If that file already exists, they print the lines to
   add by hand.
-- Linux only: link `bin/days_alive.py` to `~/.days_alive.py`, and the
-  overlay's `machines/<machine>/agents/AGENTS.md` to `~/AGENTS.md`.
+- Linux only: link the overlay's `machines/<machine>/agents/AGENTS.md` to
+  `~/AGENTS.md`.
 
 Because everything is linked, `git pull` is the whole update step.
 

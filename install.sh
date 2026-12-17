@@ -48,9 +48,6 @@ done
 guide="$private/machines/$machine/agents/AGENTS.md"
 [ -n "$machine" ] && [ -f "$guide" ] && link "$guide" "$HOME/AGENTS.md"
 
-# Login greeting (reads ~/.custom.config; see custom.config.example).
-link "$repo/bin/days_alive.py" "$HOME/.days_alive.py"
-
 # Claude's global instructions: a file of imports, nothing else. The guides
 # themselves are AGENTS.md files any agent can read.
 stub="$HOME/.claude/CLAUDE.md"

@@ -2,12 +2,12 @@
 
 # One prompt on every machine (bash and PowerShell):
 #
-#   host:folder branch [status] (env) 12s
+#   host:folder branch [status] (env) 12s day 10234
 #   >
 #
 # Plain text symbols only, so it needs no special font.
 add_newline = false
-format = "$hostname$directory$git_branch$git_status$conda$python$cmd_duration$line_break$character"
+format = "$hostname$directory$git_branch$git_status$conda$python$cmd_duration${env_var.DAYS_ALIVE}$line_break$character"
 
 [hostname]
 ssh_only = false
@@ -51,6 +51,12 @@ detect_folders = []
 [cmd_duration]
 min_time = 5_000
 format = " [$duration]($style)"
+style = "dimmed white"
+
+# Days alive, set by shell/days_alive.sh or powershell/days_alive.ps1.
+# Hidden when ~/.custom.config has no BIRTHDATE.
+[env_var.DAYS_ALIVE]
+format = " [day $env_value]($style)"
 style = "dimmed white"
 
 [character]
