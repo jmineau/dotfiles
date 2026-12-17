@@ -7,8 +7,12 @@
 # line, shared with bash. Pick the set with MODE under [messages] in
 # ~\.custom.config; the default is positivity.
 
-# Skip it when PowerShell only runs a command or a script.
-$noninteractive = [Environment]::GetCommandLineArgs() -match '^-(c|command|f|file|e|ec|encodedcommand|noninteractive)$'
+# Skip it when PowerShell only runs a command or a script. -NoExit means a
+# person gets a prompt afterwards (the Claude desktop app's terminal starts
+# PowerShell as `-NoExit -Command ...`), so that still counts as interactive.
+$argv = [Environment]::GetCommandLineArgs()
+$noninteractive = ($argv -match '^-noninteractive$') -or
+    (($argv -match '^-(c|command|f|file|e|ec|encodedcommand)$') -and -not ($argv -match '^-noexit$'))
 $config = Join-Path $HOME '.custom.config'
 if (-not $noninteractive -and (Test-Path $config)) {
     $mode = 'positivity'
@@ -28,4 +32,4 @@ if (-not $noninteractive -and (Test-Path $config)) {
     }
     Write-Host (Get-Content $quotes -Encoding UTF8 | Where-Object { $_ } | Get-Random)
 }
-Remove-Variable noninteractive, line, mode, config, quotesDir, quotes, days, suffix -ErrorAction SilentlyContinue
+Remove-Variable argv, noninteractive, line, mode, config, quotesDir, quotes, days, suffix -ErrorAction SilentlyContinue

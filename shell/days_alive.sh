@@ -1,10 +1,10 @@
 # Days alive: exports DAYS_ALIVE, how many days since your birth date (the
-# day of birth counts as day 1), for the Starship prompt to show. Source from
+# day of birth counts as day 1), for the greeting to show. Source from
 # ~/.bashrc in interactive shells; env.sh does this for you.
 #
 # Reads BIRTHDATE = YYYYMMDD from ~/.custom.config (template:
-# custom.config.example). Without it, DAYS_ALIVE is left unset and the prompt
-# shows nothing.
+# custom.config.example). Without it, DAYS_ALIVE is left unset and the greeting
+# has no day line.
 #
 # Bash builtins only (no python, no date), so it adds no noticeable time to
 # starting a shell or drawing a prompt. Needs bash 4.2 or newer.
