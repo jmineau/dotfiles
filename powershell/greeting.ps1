@@ -3,8 +3,9 @@
 # first) and a random quote. The PowerShell twin of shell/greeting.sh;
 # profile.ps1 dot-sources it.
 #
-# The quotes are in greeting\<mode>.txt in this repo, one per line. Pick the
-# set with MODE under [messages] in ~\.custom.config; the default is positivity.
+# The quotes are in shell\greeting_quotes\<mode>.txt in this repo, one per
+# line, shared with bash. Pick the set with MODE under [messages] in
+# ~\.custom.config; the default is positivity.
 
 # Skip it when PowerShell only runs a command or a script.
 $noninteractive = [Environment]::GetCommandLineArgs() -match '^-(c|command|f|file|e|ec|encodedcommand|noninteractive)$'
@@ -14,7 +15,7 @@ if (-not $noninteractive -and (Test-Path $config)) {
     foreach ($line in Get-Content $config) {
         if ($line -match '^\s*MODE\s*=\s*(\w+)') { $mode = $Matches[1].ToLower() }
     }
-    $quotesDir = Join-Path (Split-Path $PSScriptRoot) 'greeting'
+    $quotesDir = Join-Path (Split-Path $PSScriptRoot) 'shell\greeting_quotes'
     $quotes = Join-Path $quotesDir "$mode.txt"
     if (-not (Test-Path $quotes)) { $quotes = Join-Path $quotesDir 'positivity.txt' }
 

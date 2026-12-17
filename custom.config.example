@@ -3,6 +3,6 @@
 [user]
 BIRTHDATE = 19700101
 
-# Quotes for the greeting: positivity (default) or stoic (see greeting/).
+# Quotes for the greeting: positivity (default) or stoic (see shell/greeting_quotes/).
 [messages]
 MODE = positivity
