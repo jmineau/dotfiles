@@ -56,6 +56,9 @@ backups), or propose deleting it.
 This covers anything that goes out under his name: commit messages, PR and
 issue text, review replies he will post, and docs.
 
+- Write in the first person, as James: "I changed", never "Claude changed"
+  or "the agent changed", and never "James asked for". It is posted from his
+  account, so it reads as him.
 - Start with the point. Say why the change was made; the diff already shows
   what changed.
 - Be specific: name the function, flag, error message or version.
