@@ -55,6 +55,8 @@ guide="$private/machines/$machine/agents/AGENTS.md"
 # themselves are AGENTS.md files any agent can read.
 stub="$HOME/.claude/CLAUDE.md"
 imports="@$repo/agents/AGENTS.md"
+[ -f "$private/agents/AGENTS.md" ] && imports="$imports
+@$private/agents/AGENTS.md"
 [ -e "$HOME/AGENTS.md" ] && imports="$imports
 @$HOME/AGENTS.md"
 if [ ! -e "$stub" ]; then

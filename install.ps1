@@ -47,6 +47,8 @@ foreach ($dir in $skillDirs) {
 # the overlay repo directly.
 $stub = Join-Path $HomeDir '.claude\CLAUDE.md'
 $imports = @('@' + ($repo -replace '\\', '/') + '/agents/AGENTS.md')
+$privateGuide = Join-Path $private 'agents\AGENTS.md'
+if (Test-Path $privateGuide) { $imports += '@' + ($privateGuide -replace '\\', '/') }
 $guide = Join-Path $private "machines\$Machine\agents\AGENTS.md"
 if ($Machine -and (Test-Path $guide)) { $imports += '@' + ($guide -replace '\\', '/') }
 if (-not (Test-Path $stub)) {

@@ -64,8 +64,8 @@ What they do:
 - Link each skill into `~/.claude/skills/` (and `~/.codex/skills/` on Linux,
   when Codex is installed). With the overlay repo at `~/.m-dots`, its skills
   are linked too, and a machine's own version of a skill wins.
-- Create `~/.claude/CLAUDE.md` as a file of imports: `agents/AGENTS.md` and
-  the machine's guide. If that file already exists, they print the lines to
+- Create `~/.claude/CLAUDE.md` as a file of imports: `agents/AGENTS.md`, the
+  overlay repo's `agents/AGENTS.md` when it has one, and the machine's guide. If that file already exists, they print the lines to
   add by hand.
 - Linux only: link the overlay's `machines/<machine>/agents/AGENTS.md` to
   `~/AGENTS.md`, and its `custom.config` to `~/.custom.config` (the greeting's
