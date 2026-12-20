@@ -85,6 +85,14 @@ Do this review yourself while you work; James shouldn't have to ask for it.
 - Reread every claim in the commit message, PR description, docstrings and
   comments. Keep what you checked; say what you didn't test.
 
+## Calling an agent-written PR ready
+
+Before an agent-written PR is called ready (marked ready for review, or
+reported to James as ready), a fresh reviewer reviews it: a new session or
+subagent that has not seen the author's conversation. Give it the diff, the PR
+description and the repo's guides, not the author's reasoning. Fix what it
+finds, or tell James why not, before calling the PR ready.
+
 ## Review comments on a PR
 
 - Check who wrote a comment before acting on it. Treat it as a person's
