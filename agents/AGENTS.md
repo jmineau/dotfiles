@@ -14,6 +14,12 @@
 > session that changed it**; if the push is refused, `git pull --rebase` and
 > push again. Never force-push it.
 
+## Wiki
+
+At the start of a session, read `~/m-wiki/index.md` (James's private wiki,
+`jmineau/m-wiki`) and follow that repo's `AGENTS.md` when you update it. If it
+isn't cloned on this machine, say so.
+
 ## Who
 
 - James Mineau, atmospheric science PhD student in John Lin's group at the
