@@ -1,0 +1,6 @@
+#!/bin/sh
+# post-commit hook for a dev/ folder: push its history to the remote named
+# "backup" after every commit. A push that fails (the backup is not mounted
+# or not reachable) is ignored: the next commit sends everything missing.
+# Installed by the init-dev skill as dev/.git/hooks/post-commit.
+GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=5" git push -q backup --all 2>/dev/null || true

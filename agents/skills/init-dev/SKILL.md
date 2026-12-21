@@ -48,6 +48,18 @@ which files you added.
 
    Leave out the `@AGENTS.md` line when the repo has no `AGENTS.md`.
 5. Make `dev/` its own repo and commit: `git -C <root>/dev init -q`, then
-   `add -A` and `commit -m "Start dev/"`. No remote.
-6. Report what you created in two or three lines, and that `goals.md` and
-   `roadmap.md` wait for James.
+   `add -A` and `commit -m "Start dev/"`. Never give it a public remote.
+6. Back up its history, if James's private guide says where `dev/` histories
+   are backed up on this machine. Do what it says for this machine:
+   - **A bare repo** (a path or an SSH address): create it there with
+     `git init -q --bare <path>/<repo>-dev.git`, then in `dev/` run
+     `git remote add backup <address>` and `git push -q -u backup --all`. Copy
+     `post-commit` from this skill's folder to `dev/.git/hooks/post-commit`
+     and make it executable, so every later commit is pushed. Check that
+     `git ls-remote backup` lists `dev/`'s HEAD commit.
+   - **A list of repos that a job packs up**: add this `dev/` to the list.
+
+   If the guide names no place for this machine, set nothing up and say in
+   the report that this `dev/` has no backup.
+7. Report what you created in two or three lines, where the backup is (or
+   that there is none), and that `goals.md` and `roadmap.md` wait for James.

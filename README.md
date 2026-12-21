@@ -27,7 +27,7 @@ is not kept in git.
 | Path | What it is |
 |---|---|
 | `agents/AGENTS.md` | Portable agent instructions, including the `dev/` convention |
-| `agents/skills/init-dev/` | `/init-dev`: create a repo's local `dev/` folder and its `CLAUDE.local.md` |
+| `agents/skills/init-dev/` | `/init-dev`: create a repo's local `dev/` folder and its `CLAUDE.local.md`, and back up its history where the private guide names a place (`post-commit` is the hook it installs) |
 | `agents/skills/plan/` | `/plan`: start a numbered plan in `dev/plans/` from the template beside it |
 | `agents/skills/wrap-up/` | `/wrap-up`: rewrite `dev/status.md`, record decisions, commit `dev/` |
 | `agents/skills/improve-docs/` | `/improve-docs`: fix, cut and tighten a repo's documentation; docs only |
