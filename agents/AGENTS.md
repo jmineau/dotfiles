@@ -20,6 +20,11 @@ James keeps a private wiki as shared memory for his agents. Where a machine
 has his private guide, it says where the wiki is: read the wiki's index at the
 start of a session and follow the wiki's own `AGENTS.md` when you update it.
 
+Which place a new fact goes in: a rule for how agents work goes in a guide;
+work in flight on one repo (its status, plans and its own decisions) goes in
+that repo's `dev/`; history, the state of machines and projects, and decisions
+that cross repos go in the wiki.
+
 ## Who
 
 - James Mineau, atmospheric science PhD student in John Lin's group at the
