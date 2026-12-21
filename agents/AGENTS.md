@@ -103,6 +103,15 @@ finds, or tell James why not, before calling the PR ready.
   himself, naming the commit. If you disagree, say why to James in chat.
 - You may reply to and resolve comments from AI reviewers.
 
+## How many agent PRs
+
+- Keep at most 5 agent-written PRs open in one repo, drafts included. When a
+  repo has 5, don't open another until one is merged or closed; keep the work
+  on a branch and tell James it is waiting.
+- Give one PR at most three rounds of repair. A round is a push that answers
+  failing CI or review findings. If it still fails after the third, stop
+  pushing, leave the PR as it is, and tell James what still fails and why.
+
 ## Agent guide files
 
 A guide for agents is an `AGENTS.md`, written for any agent. A tool's own
