@@ -16,9 +16,9 @@
 
 ## Wiki
 
-At the start of a session, read `~/m-wiki/index.md` (James's private wiki,
-`jmineau/m-wiki`) and follow that repo's `AGENTS.md` when you update it. If it
-isn't cloned on this machine, say so.
+James keeps a private wiki as shared memory for his agents. Where a machine
+has his private guide, it says where the wiki is: read the wiki's index at the
+start of a session and follow the wiki's own `AGENTS.md` when you update it.
 
 ## Who
 
