@@ -58,6 +58,13 @@ package's existing style), and keep a capital that has a good reason (an
 acronym or a name written that way, such as `AGU2024` or `PYSTILT`). Don't rename what already exists to match unless
 James asks.
 
+Keep the home folder clean (James, 2026-12-26). Never leave scripts, logs,
+checksum lists, `.bak` files or job folders loose in `~`. Put a job's working
+files in one folder named for the job, in the machine's scratch space (its
+guide says where; if it names none, ask). Before the job is called done, move
+any record worth keeping to a lasting, backed-up place, and tell James what is
+left and where.
+
 An archive folder is for previous versions of something, not for retired
 things. Give a retired thing a home by what it is (a phone backup goes with the
 backups), or propose deleting it.
